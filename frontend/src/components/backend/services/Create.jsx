@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useRef, useMemo } from "react";
 import Header from "../../common/Header";
 import Sidebar from "../../common/Sidebar";
 import Footer from "../../common/Footer";
@@ -6,8 +6,19 @@ import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { apiUrl, token } from "../../common/http";
 import { toast } from "react-toastify";
+import JoditEditor from 'jodit-react';
 
-const Create = () => {
+const Create = ({ placeholder }) => {
+  const editor = useRef(null);
+	const [content, setContent] = useState('');
+
+  const config = useMemo(() => ({
+			readonly: false, // all options from https://xdsoft.net/jodit/docs/,
+			placeholder: placeholder || 'Content'
+		}),
+		[placeholder]
+	);
+
   const {
     register,
     handleSubmit,
@@ -18,6 +29,8 @@ const Create = () => {
   const navigate = useNavigate();
 
   const onSubmit = async (data) => {
+    const newData = {...data, "content": content };
+
     const res = await fetch(apiUrl + "services", {
       method: "POST",
       headers: {
@@ -25,7 +38,7 @@ const Create = () => {
         Accept: "application/json",
         Authorization: `Bearer ${token()}`,
       },
-      body: JSON.stringify(data),
+      body: JSON.stringify(newData),
     });
 
     const result = await res.json();
@@ -66,7 +79,8 @@ const Create = () => {
                       <label htmlFor="" className="form-label">
                         Name
                       </label>
-                      <input
+                      <input 
+                        placeholder='Title'
                         {...register("title", {
                           required: "The title field is required",
                         })}
@@ -86,7 +100,8 @@ const Create = () => {
                       <label htmlFor="" className="form-label">
                         Slug
                       </label>
-                      <input
+                      <input 
+                        placeholder='Slug'
                         {...register("slug", {
                           required: "The slug field is required",
                         })}
@@ -107,6 +122,7 @@ const Create = () => {
                         Short Description
                       </label>
                       <textarea
+                        placeholder='Short Description'
                         {...register("short_desc")}
                         className="form-control"
                         rows={4}
@@ -117,11 +133,14 @@ const Create = () => {
                       <label htmlFor="" className="form-label">
                         Content
                       </label>
-                      <textarea
-                        {...register("content")}
-                        className="form-control"
-                        rows={4}
-                      ></textarea>
+                      <JoditEditor
+                        ref={editor}
+                        value={content}
+                        config={config}
+                        tabIndex={1} // tabIndex of textarea
+                        onBlur={newContent => setContent(newContent)} // preferred to use only this option to update the content for performance reasons
+                        onChange={newContent => {}}
+                      />
                     </div>
 
                     <div className="mb-3">
