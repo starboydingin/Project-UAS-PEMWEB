@@ -20,12 +20,18 @@ const Show = () => {
         });
 
         const result = await res.json();
+        if (result && result.status && result.data) {
+        setServices(result.data);
+        } else {
+        console.error("Gagal fetch:", result);
+        }
+
         setServices(result.data);
     }
 
     useEffect(() => {
         fetchServices();
-    });
+    },[]);
 
   return (
     <>
@@ -72,8 +78,8 @@ const Show = () => {
                                                                 }
                                                             </td>
                                                             <td>
-                                                                <a href="" className='btn btn-sm btn-primary'>Edit</a>
-                                                                <a href="" className='btn btn-sm btn-secondary ms-2'>Delete</a>
+                                                                <Link to={`/admin/services/edit/${service.id}`} className='btn btn-sm btn-primary'>Edit</Link>
+                                                                <Link href="#" className='btn btn-sm btn-secondary ms-2'>Delete</Link>
                                                             </td>
                                                         </tr>
                                                     )

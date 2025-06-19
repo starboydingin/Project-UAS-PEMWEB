@@ -11,6 +11,10 @@ import JoditEditor from 'jodit-react';
 const Create = ({ placeholder }) => {
   const editor = useRef(null);
 	const [content, setContent] = useState('');
+	const [isDisable, setIsDisable] = useState(false);
+	const [imageId, setImageId] = useState(null);
+
+
 
   const config = useMemo(() => ({
 			readonly: false, // all options from https://xdsoft.net/jodit/docs/,
@@ -29,14 +33,14 @@ const Create = ({ placeholder }) => {
   const navigate = useNavigate();
 
   const onSubmit = async (data) => {
-    const newData = {...data, "content": content };
+    const newData = {...data, "content": content,"imageId":imageId};
 
-    const res = await fetch(apiUrl + "services", {
+    const res = await fetch(apiUrl+'services', {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        Authorization: `Bearer ${token()}`,
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': `Bearer ${token()}`,
       },
       body: JSON.stringify(newData),
     });
@@ -50,7 +54,33 @@ const Create = ({ placeholder }) => {
     } else {
       toast.error(result.message);
     }
-  };
+  }
+
+      const handleFile = async (e) => {
+        const formData = new FormData();
+        const file = e.target.files[0];
+        formData.append("image",file);
+
+          // http://localhost:8000/api/temp-images
+         await fetch(apiUrl+'temp-images', {
+            method: "POST",
+            headers: {
+              Accept: "application/json",
+              Authorization: `Bearer ${token()}`,
+            },
+            body: formData
+          })
+          .then(response => response.json())
+          .then(result => {
+              if (result.status == false){
+                toast.error(result.errors.image[0])
+              }else{
+                setImageId(result.data.id)
+              }
+
+          });
+
+      }
 
   return (
     <>
@@ -144,6 +174,12 @@ const Create = ({ placeholder }) => {
                     </div>
 
                     <div className="mb-3">
+                      <label htmlFor="" className="form-label"> Gambar </label>
+                      <br /><input onChange={handleFile} type="file"/>
+                    </div>
+
+
+                    <div className="mb-3">
                       <label htmlFor="" className="form-label">
                         Status
                       </label>
@@ -153,7 +189,7 @@ const Create = ({ placeholder }) => {
                       </select>
                     </div>
 
-                    <button className="btn btn-primary">Submit</button>
+                    <button disabled={isDisable} className="btn btn-primary">Submit</button>
                   </form>
                 </div>
               </div>
