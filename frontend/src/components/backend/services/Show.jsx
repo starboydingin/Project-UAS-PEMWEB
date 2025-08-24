@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import Header from '../../common/Header'
 import Footer from '../../common/Footer'
 import Sidebar from '../../common/Sidebar'
 import { apiUrl, token } from '../../common/http'
@@ -29,13 +28,37 @@ const Show = () => {
         setServices(result.data);
     }
 
+    const deleteService = async (id) => {
+
+        if(confirm("apa kamu yakin ingin menghapus?")){
+            const res =  await fetch(apiUrl+'services'+id, {
+                'method' : 'DELETE',
+                'headers' : {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'Authorization': `Bearer ${token()}`
+                }
+            });
+            const result = await res.json();
+
+            if(result.status == true){
+                const newServices = services.filter(service => service.id != id)
+                setServices(newServices);
+                toast.success(result.message)  
+            }else {
+                toast.error(result.message)  
+            }
+        } 
+
+        //setServices(result.data)       
+    }
+
     useEffect(() => {
         fetchServices();
     },[]);
 
   return (
     <>
-        <Header/>
             <main>
                 <div className='container my-5'>
                     <div className='row'>
@@ -79,7 +102,7 @@ const Show = () => {
                                                             </td>
                                                             <td>
                                                                 <Link to={`/admin/services/edit/${service.id}`} className='btn btn-sm btn-primary'>Edit</Link>
-                                                                <Link href="#" className='btn btn-sm btn-secondary ms-2'>Delete</Link>
+                                                                <Link onCLick= {deleteService(service.id)} href="#" className='btn btn-sm btn-secondary ms-2'>Delete</Link>
                                                             </td>
                                                         </tr>
                                                     )

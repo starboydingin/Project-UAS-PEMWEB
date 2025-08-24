@@ -133,7 +133,7 @@ class ServiceController extends Controller
             'title' => 'required',
             'slug' => 'required|unique:services,slug,'.$id.',id'
         ]);
-
+        
         if($validator-> fails()) {
             return response() -> json ([
                 'status' => false,

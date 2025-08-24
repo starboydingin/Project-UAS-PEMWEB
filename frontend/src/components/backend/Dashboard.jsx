@@ -1,12 +1,10 @@
 import React from "react";
-import Header from "../common/Header";
 import Footer from "../common/Footer";
 import Sidebar from "../common/Sidebar";
 
 const Dashboard = () => {
   return (
     <>
-      <Header />
       <main>
         <div className="container my-5">
           <div className="row">

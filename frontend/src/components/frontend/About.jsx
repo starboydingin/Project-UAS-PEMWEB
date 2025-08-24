@@ -5,6 +5,8 @@ import {default as AboutNew} from '../common/About'
 import SamuelImg from '../../assets/images/samuel.jpg'
 import MemberImg from '../../assets/images/team1.jpg'
 import aidil from '../../assets/images/aidil.jpg'
+import putra from '../../assets/images/putra.jpg'
+import adwika from '../../assets/images/adwika.png'
 import Hero from '../common/Hero'
 import Testimonial from '../common/Testimonial'
 
@@ -76,11 +78,11 @@ const About = () => {
               <div className='col-md-6 col-lg-3 mb-3'>
                 <div className='card shadow border-0'>
                   <div className='card-img-top tinggi'>
-                    <img src={MemberImg} alt="" className='w-100'/>
+                    <img src={putra} alt="" className='w-100'/>
                   </div>
                   <div className='card-body p-4'>
                     <div className='card-title pb-0 mb-0'>
-                      John Doe
+                      Pangihutan S. Purba
                     </div>
                     <div className='card-sub-title mb-2'>
                       Web Developer
@@ -97,11 +99,11 @@ const About = () => {
               <div className='col-md-6 col-lg-3 mb-3'>
                 <div className='card shadow border-0'>
                   <div className='card-img-top tinggi'>
-                    <img src={MemberImg} alt="" className='w-100'/>
+                    <img src={adwika} alt="" className='w-100'/>
                   </div>
                   <div className='card-body p-4'>
                     <div className='card-title pb-0 mb-0'>
-                      John Doe
+                      Adwika Farsha A.
                     </div>
                     <div className='card-sub-title mb-2'>
                       Web Developer

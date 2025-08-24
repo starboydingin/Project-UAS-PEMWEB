@@ -1,5 +1,4 @@
 import React, {useRef, useState, useMemo} from 'react'
-import Header from '../../common/Header'
 import Footer from '../../common/Footer'
 import Sidebar from '../../common/Sidebar'
 import JoditEditor from 'jodit-react';
@@ -8,16 +7,14 @@ import { apiUrl, token, fileUrl } from "../../common/http";
 import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
 
-
-const Edit = ({placeholder}) => {
+const edit = ({placeholder}) => {
+  
   const editor = useRef(null);
 	const [content, setContent] = useState('');
   const [service, setService] = useState('');
 	const [isDisable, setIsDisable] = useState(false);
 	const [imageId, setImageId] = useState(null);
   const params = useParams();
-
-
 
   const config = useMemo(() => ({
 			readonly: false, // all options from https://xdsoft.net/jodit/docs/,
@@ -33,17 +30,23 @@ const Edit = ({placeholder}) => {
     formState: { errors },
   } = useForm({
     defaultValues: async () => {
-     
-  
-      const result = await res.json();
-      setContent(result.data.content);
-      setService(result.data);
-      return {
-        title: result.data.title,
-        slug: result.data.slug,
-        short_desc: result.data.short_desc,
-        status: result.data.status,
-      }
+        const res = await fetch(apiurl+'services/'+params.id,{
+          'method' : 'POST',
+          'headers' : {
+            'Content-type' : 'apllication/jason',
+            'accept' : 'application/jason',
+            'authorization' : `Bearer ${token()}`
+          },
+        });
+        const result = await res.json();
+        setContent(result.data.content);
+        setService(result.data);
+        return {
+          title: result.data.title,
+          slug: result.data.slug,
+          short_desc: result.data.short_desc,
+          status: result.data.status 
+        }
     }
   });
 
@@ -57,9 +60,10 @@ const Edit = ({placeholder}) => {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
           'Authorization': `Bearer ${token()}`,
-        }
+        },  
         body: JSON.stringify(newData)
       });
+      const result = await res.json();
 
       if (result.status == true) {
         toast.success(result.message);
@@ -98,7 +102,6 @@ const Edit = ({placeholder}) => {
 
   return (
     <>
-      <Header/>
       <main>
         <div className="container my-5">
           <div className="row">
@@ -188,8 +191,7 @@ const Edit = ({placeholder}) => {
 
                     <div className="mb-3">
                       <label htmlFor="" className="form-label"> Gambar </label>
-                      <br /><input onChange={handleFile} type="file"/>
-
+                      <br /><input onChange={handleFile} type="file"/>  
                       
                     </div>
 

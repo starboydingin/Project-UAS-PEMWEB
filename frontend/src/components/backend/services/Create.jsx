@@ -1,5 +1,4 @@
 import React, { useState, useRef, useMemo } from "react";
-import Header from "../../common/Header";
 import Sidebar from "../../common/Sidebar";
 import Footer from "../../common/Footer";
 import { Link, useNavigate } from "react-router-dom";
@@ -34,7 +33,6 @@ const Create = ({ placeholder }) => {
 
   const onSubmit = async (data) => {
     const newData = {...data, "content": content,"imageId":imageId};
-
     const res = await fetch(apiUrl+'services', {
       method: "POST",
       headers: {
@@ -84,7 +82,6 @@ const Create = ({ placeholder }) => {
 
   return (
     <>
-      <Header />
       <main>
         <div className="container my-5">
           <div className="row">
